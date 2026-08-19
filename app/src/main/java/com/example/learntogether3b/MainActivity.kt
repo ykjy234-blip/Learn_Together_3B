@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role.Companion.Image
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -34,60 +35,67 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             LearnTogether3BTheme {
-                Surface(modifier = Modifier.fillMaxSize()) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .verticalScroll(rememberScrollState())
-                    ) {
-
-                        Image(
-                            painter = painterResource(id = R.drawable.bg_compose_background),
-                            contentDescription = null,
-                            contentScale = ContentScale.FillWidth,
-                            modifier = Modifier.fillMaxWidth()
-                        )
-
-
-                        Text(
-                            text = "Jetpack Compose tutorial",
-                            fontSize = 24.sp,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp)
-                        )
-
-
-                        Text(
-                            text = "Jetpack Compose is a modern toolkit for building native " +
-                                    "Android UI. Compose simplifies and accelerates UI development " +
-                                    "on Android with less code, powerful tools, and intuitive Kotlin APIs.",
-                            textAlign = TextAlign.Justify,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(start = 16.dp, end = 16.dp)
-                        )
-
-
-                        Text(
-                            text = "In this tutorial, you build a simple UI component with " +
-                                    "declarative functions. You call Compose functions to say what " +
-                                    "elements you want and the Compose compiler does the rest. " +
-                                    "Compose is built around Composable functions. These functions " +
-                                    "let you define your app's UI programmatically because they let " +
-                                    "you describe how it should look and provide data dependencies, " +
-                                    "rather than focus on the process of the UI's construction, such " +
-                                    "as initializing an element and then attaching it to a parent. " +
-                                    "To create a Composable function, you add the @Composable " +
-                                    "annotation to the function name.",
-                            textAlign = TextAlign.Justify,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp)
-                        )
+                Surface(modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background) {
+                    ComposeTutorialScreen()
                     }
                 }
             }
         }
     }
+@Composable
+fun ComposeTutorialScreen() {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+    ) {
+        HeaderImage()
+        TutorialTitle(text = stringResource(R.string.tutorial_title))
+        TutorialParagraph(text = stringResource(R.string.tutorial_intro))
+        TutorialParagraph(text = stringResource(R.string.tutorial_body))
     }
+}
+
+@Composable
+fun HeaderImage() {
+    Image(
+        painter = painterResource(id = R.drawable.bg_compose_background),
+        contentDescription = null,
+        contentScale = ContentScale.FillWidth,
+        modifier = Modifier.run {
+            fillMaxWidth()
+
+        }
+    )
+}
+
+@Composable
+fun TutorialTitle(text: String) {
+    Text(
+        text = text,
+        fontSize = 24.sp,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp)
+    )
+}
+
+@Composable
+fun TutorialParagraph(text: String) {
+    Text(
+        text = text,
+        textAlign = TextAlign.Justify,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp)
+    )
+}
+
+@Preview(showBackground = true)
+@Composable
+fun ComposeTutorialScreenPreview() {
+    LearnTogether3BTheme {
+        ComposeTutorialScreen()
+    }
+}
